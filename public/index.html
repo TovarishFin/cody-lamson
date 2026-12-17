@@ -1,173 +1,210 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <title>Cody Lamson</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="description" content="Cody Lamson's site" />
-    <meta name="theme-color" content="black" />
-    <style>
-      body {
-        background-color: #000000;
-        min-height: 100vh;
-        padding: 20px;
-        color: #00ff00;
-        font-family: "Courier New", monospace;
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cody Lamson — Automated trading systems engineer</title>
+    <meta name="description" content="I write software for automated trading, mostly in Rust. I build execution engines, smart contracts and monitoring tools for trading on decentralized exchanges.">
+    <meta name="theme-color" content="#0c0f0e">
+    <link rel="icon" type="image/svg+xml" sizes="any"
+      href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%230c0f0e'/%3E%3Cpath%20fill='%2384f3b3'%20d='M12%206h8v20h-8z'/%3E%3C/svg%3E">
+    <style media="screen">
+      :root {
+        color-scheme: dark;
+        --bg: #0c0f0e;
+        --title: #f3f6f4;
+        --ink: #c9d0cc;
+        --green: #84f3b3;
+        --rule: #2b3330;
+        --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        background: var(--bg);
+        color: var(--ink);
+        font: 112.5%/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body { margin: 0; }
+      main { max-width: 40rem; margin: auto; padding: clamp(2rem, 6vw, 4.5rem) 6vw; }
+      .print-only { display: none; }
+      h1, h2, h3, p { margin: 0; }
+      h1, h2 { color: var(--title); line-height: 1.14; }
+      h1 { font-size: clamp(2rem, 6vw, 3.3rem); letter-spacing: -.055em; }
+      h1::after {
+        content: "";
+        display: inline-block;
+        width: .32em;
+        height: .75em;
+        margin-left: .13em;
+        background: var(--green);
+        vertical-align: -.01em;
+      }
+      h2 { font-size: 1.45rem; letter-spacing: -.035em; margin-bottom: .85rem; }
+      h2::before { content: "//"; color: var(--green); font: 500 .86em var(--mono); margin-right: .55em; }
+      .period::before { content: "· "; }
+      .period { font: 500 .8rem/1.5 var(--mono); color: #a9b5af; letter-spacing: normal; white-space: nowrap; }
+      h3 {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: .25rem 1rem;
+        flex-wrap: wrap;
+        color: var(--title);
+        font-size: 1.06rem;
+        line-height: 1.35;
+        letter-spacing: -.015em;
+      }
+      .date { font: 500 .81rem/1.5 var(--mono); color: #a9b5af; letter-spacing: normal; }
+      article { margin-top: 1.45rem; }
+      article + article { margin-top: 1.65rem; }
+      article p { font-size: .95rem; }
+      h3 + p { margin-top: .5rem; }
+      p { text-wrap: pretty; }
+      p + p { margin-top: .82rem; }
+      a { color: var(--green); text-underline-offset: .22em; text-decoration-color: #427857; }
+      a:hover { color: var(--title); text-decoration-color: currentColor; }
+      a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+      header { display: flex; align-items: center; justify-content: space-between; gap: .9rem; flex-wrap: wrap; margin-bottom: 1.32rem; }
+      .links { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.45rem; margin-top: 1.15rem; }
+      .links a, .cv { display: inline-flex; gap: .48rem; align-items: center; font: 600 .85rem/1.5 var(--mono); text-decoration: none; }
+      .links a:hover { text-decoration: underline; }
+      .profile-note { margin-top: .5rem; color: #a9b5af; font-size: .88rem; }
+      .cv { color: #0a2114; background: var(--green); padding: .62rem .9rem; border-radius: .32rem; }
+      .cv:hover { color: #0a2114; background: #adffd0; }
+      .cv span { font-size: .73rem; font-weight: 500; }
+      svg { flex: none; width: 1.14em; height: 1.14em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      section { margin-top: 2.15rem; padding-top: 1.9rem; border-top: 1px solid var(--rule); }
+      ::selection { color: #0c0f0e; background: var(--green); }
+      @media (max-width: 39rem), (any-pointer: coarse) {
+        .links a, .cv { box-sizing: border-box; min-height: 48px; min-width: 48px; }
+        .links { margin-top: .5rem; row-gap: .2rem; }
+        .profile-note { margin-top: 0; }
+      }
+      @media (max-width: 39rem) {
+        h3 { flex-direction: column; }
+        .period::before { content: ""; }
+        .period { display: block; margin-top: .4rem; }
+        nav.links { column-gap: 1rem; }
+        nav.links a { font-size: .79rem; }
+        nav.links svg { display: none; }
+        h2 { font-size: 1.3rem; }
+        :root { font-size: 105%; }
+        main { padding: 2rem 6vw 3rem; }
+        h1 { font-size: clamp(1.6rem, 8.25vw, 2.4rem); }
+        header { gap: .55rem; }
+        .cv { font-size: .79rem; padding: .55rem .62rem; }
+        .cv span { display: none; }
+        @media (max-width: 22rem) { .cv svg { display: none; } }
+        section { margin-top: 1.75rem; padding-top: 1.65rem; }
       }
     </style>
+    <style media="print">
+      .screen-only { display: none; }
+      @page { size: A4; margin: 16mm 17mm; }
+      :root {
+        font: 10.5pt/1.36 Arial, sans-serif;
+        color: #23332d;
+        --ink: #0e201a;
+        --green: #086443;
+        --mono: "SFMono-Regular", Menlo, monospace;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      body, h1, h2, h3, p { margin: 0; }
+      header, h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; }
+      header { align-items: center; }
+      h1 { font-size: 30pt; line-height: 1.12; color: var(--ink); letter-spacing: -.05em; }
+      h1::after { content: ""; display: inline-block; margin-left: .14em; height: .71em; width: .3em; background: var(--green); }
+      .role { color: var(--green); font-size: 11pt; font-weight: bold; margin-top: 3pt; }
+      address { font-size: 9.5pt; line-height: 1.45; font-style: normal; text-align: right; }
+      a { color: var(--green); text-decoration: underline; text-underline-offset: .15em; }
+      .summary { margin-top: 12pt; font-size: 11pt; }
+      section { margin-top: 13pt; padding-top: 10pt; border-top: 1px solid #b5c8bf; }
+      h2 { font: bold 10pt/1.3 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--green); }
+      h2::before { content: "// "; }
+      .period::before { content: "· "; }
+      h3 { margin: 9pt 0 3pt; color: var(--ink); font-size: 11pt; line-height: 1.28; }
+      .date { font: 9pt/1.2 var(--mono); white-space: nowrap; color: #374e44; }
+      p { text-wrap: pretty; }
+      p + p { margin-top: 4pt; }
+    </style>
   </head>
-
   <body>
-    <h1>Cody Lamson</h1>
-    <h2>Full Stack Blockchain Developer</h2>
-    <h3>A Brief History of Cody</h3>
-    <p>
-      My interest in blockchain started with bitcoin sometime around 2013. I
-      passively soaked in concepts relating to blockchain until about a year
-      after ethereum came out. At this point I started to experiment with ERC20
-      tokens. Soon after, I landed my first blockchain gig as a freelance
-      developer at Brickblock.
-    </p>
+    <main>
+      <header>
+        <div>
+          <h1>Cody Lamson</h1>
+          <p class="role print-only">Automated trading systems engineer</p>
+        </div>
+        <address class="print-only">
+          Germany · <a href="mailto:me@codylamson.com">me@codylamson.com</a><br>
+          <a href="https://codylamson.com/">codylamson.com</a> · <a href="https://github.com/TovarishFin">Personal GitHub</a>
+        </address>
+        <a class="cv screen-only" href="cody_lamson_cv.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV (PDF, opens in a new tab)">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8zM14 3v5h5M9 12h6m-6 4h6"/></svg>
+          View CV <span>PDF</span>
+        </a>
+      </header>
 
-    <p>
-      At Brickblock, I worked on the contract ecosystem required by the company.
-      In the end I was responsible for something like 12 different smart
-      contracts. These contracts were audited by several different auditors and
-      no major bugs were found.
-    </p>
+      <p class="summary">I write software for automated trading, mostly in Rust. These days I build the systems that execute trades on Sui. Before that, I wrote market-making and arbitrage bots for Solana.</p>
+      <p class="screen-only">I taught myself to program and started working on Ethereum in 2017. I worked with Brickblock, Porsche Digital and Parity before going out on my own in 2020.</p>
 
-    <p>
-      After Brickblock, I moved on to various smaller freelance blockchain
-      projects for several years. Eventually I found myself at Porsche Digital
-      Lab. I several experimental ethereum based projects there until I
-      eventually left for Parity.
-    </p>
+      <nav class="links screen-only" aria-label="Profile and contact">
+        <a href="https://github.com/TovarishFin" target="_blank" rel="noopener noreferrer" aria-label="Personal GitHub (opens in a new tab)">Personal GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://www.linkedin.com/in/cody-lamson-web-dev/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="#contact">Contact <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+      </nav>
+      <p class="profile-note screen-only">I use a separate, mostly private GitHub account for work.</p>
 
-    <p>
-      At Parity, I worked as an internal tools developer. I took my time there
-      as an opportunity to better my rust skills and gain a more solid
-      understanding of polkadot and substrate. I eventually left Parity to start
-      working for myself.
-    </p>
+      <section id="experience">
+        <h2>Independent software development <span class="period">2020 to present</span></h2>
+        <article id="sui">
+          <h3>Sui · Trade execution and infrastructure <span class="date">Since 2025</span></h3>
+          <p>I wrote our execution engine in Rust and the on-chain code in Move, Sui’s smart contract language. I integrate new markets and maintain custom network infrastructure for low-latency execution.</p>
+          <p>Our bots make and take liquidity on DeepBook (spot), Aftermath (perpetuals) and five automated market makers (AMMs) — Cetus, Bluefin, Turbos, Magma and Momentum.</p>
+          <p>I built the internal dashboards in TypeScript to track live orders, fills, positions and execution latency.</p>
+        </article>
+        <article id="solana">
+          <h3>Solana · Head of Quantitative Strategies · Independent contractor <span class="date">2024 to 2025</span></h3>
+          <p>I built and ran market-making bots in Rust on OpenBook and Manifest. I also wrote an arbitrage bot that traded between Solana order books and AMMs. Other exchanges I worked with included Phoenix, Meteora, Orca and Raydium.</p>
+        </article>
+        <article id="evm">
+          <h3>Ethereum and other EVM chains</h3>
+          <p>On Ethereum and Binance Smart Chain, I built bots to snipe new token listings on Uniswap V2 and compatible exchanges. They automatically decompiled token contracts and checked for traps before buying. They watched the public mempool for pending transactions so they could sell before a developer blocked sales or dumped tokens.</p>
+          <p>I wrote the sniping contracts entirely in Yul, a low-level language for the Ethereum Virtual Machine. I managed memory and storage slots by hand and used Geth to trace and simulate transactions.</p>
+          <p>That was early MEV on Ethereum. As Flashbots caught on, scammers started sending transactions privately. My bots could still spot a trap in the code, but by the time they saw it triggered, it was too late to sell. That’s why I stopped sniping.</p>
+          <p>I later used Yul for my arbitrage contracts on PulseChain.</p>
+        </article>
+      </section>
 
-    <p>
-      I currently work for myself where I build various blockchain analytics
-      tools as well as trading bots that operate on decentralized exchanges.
-      Over the last several years of self employment I have gained a very
-      detailed understanding of how the mempool works in ethereum/ethereum
-      derived blockchains.
-    </p>
+      <section id="earlier-work">
+        <h2>Company roles and earlier work</h2>
+        <article>
+          <h3>Managing Director · moonbeams GmbH <span class="date">2020 to 2022</span></h3>
+          <p>I built a Rust service to protect Uniswap V2 users from token scams. In nearly every case, it sold their tokens before the attacker could block sales or pull liquidity. I shut it down when private transactions made that protection unreliable.</p>
+        </article>
+        <article>
+          <h3>Internal Tools Developer · Parity <span class="date">2020</span></h3>
+          <p>I wrote internal tools in Rust, including a GitHub bot that checked software licenses.</p>
+        </article>
+        <article>
+          <h3>Full Stack Developer · Porsche Digital <span class="date">2019 to 2020</span></h3>
+          <p>I worked on Ethereum prototypes for logistics and games. I also worked on encrypted file sharing using Ethereum and IPFS.</p>
+        </article>
+        <article>
+          <h3>Freelance Developer <span class="date">2017 to 2019</span></h3>
+          <p>I wrote and tested Solidity contracts and built web interfaces in React and Vue. At Brickblock, I was responsible for about a dozen smart contracts that went through independent audits.</p>
+        </article>
+      </section>
 
-    <h3>What languages do I Know (in order of competence)?</h3>
-    <ol>
-      <li>golang</li>
-      <li>solidity</li>
-      <li>typescript</li>
-      <li>javascript</li>
-      <li>rust</li>
-      <li>html</li>
-      <li>css</li>
-    </ol>
-
-    <h3>What other stuff do I Know?</h3>
-    <ul>
-      <li>
-        geth
-
-        <ul>
-          <li>know my way around the tracing api very well</li>
-          <li>know my way around the evm module</li>
-        </ul>
-      </li>
-      <li>
-        mempool
-        <ul>
-          <li>
-            very familiar with how backrunning / frontrunning works on ethereum
-            and derived blockchains
-          </li>
-        </ul>
-      </li>
-      <li>
-        gas optimization
-        <ul>
-          <li>have a pretty good idea on how to write gas efficient code</li>
-          <li>know how to make use of things such as gas/chi tokens</li>
-        </ul>
-      </li>
-      <li>
-        frontends
-        <ul>
-          <li>
-            have years of experience writing react/vue based dapp frontends see
-            <a href="https://cryptoweddings.io">cryptoweddings</a> as an
-            example.
-          </li>
-        </ul>
-      </li>
-      <li>
-        smart contracts
-        <ul>
-          <li>
-            have probably written and deployed more than 100 smart contracts to
-            ethereum mainnet
-          </li>
-          <li>
-            have definitely written more than 1000 tests for these contracts as
-            well :)
-          </li>
-        </ul>
-      </li>
-    </ul>
-
-    <h3>Links to some cool stuff I have built</h3>
-    <ul>
-      <li>
-        <a href="https://github.com/TovarishFin/"
-          >github (mostly private these days)</a
-        >
-      </li>
-      <li><a href="https://cryptoweddings.io">cryptoweddings</a></li>
-      <li>
-        <a href="https://github.com/TovarishFin/vim-solidity"
-          >my fork of vim-solidity (currently most popular vim solidity
-          syntax)</a
-        >
-      </li>
-      <li>
-        <a href="https://tovarishfin.github.io/rps-ethereum/"
-          >commit/reveal rock paper scissors game I made for fun</a
-        >
-      </li>
-      <li>
-        <a href="https://medium.codylamson.com/"
-          >some medium articles I have published</a
-        >
-      </li>
-      <li>
-        <a href="https://www.linkedin.com/in/cody-lamson-web-dev/">LinkedIn</a>
-      </li>
-    </ul>
-
-    <h3>Want to get in Touch?</h3>
-    <p>
-      I am not generally a very chatty person. If you have what you think is a
-      very interesting project which leverages most of the skills listed above,
-      then perhaps we can talk.
-    </p>
-    <p>
-      If you are a recruiter, DO NOT CONTACT ME. I am not interested in the
-      shitty react project you are trying to offer me.
-    </p>
-
-    <ul>
-      <li>email: <a href="mailto:me@codylamson.com">me@codylamson.com</a></li>
-      <li>telegram: <a href="https://t.me/tovarishfin">@TovarishFin</a></li>
-    </ul>
-
-    <h3>My CV: may or may not be up to date...</h3>
-    <p>
-      <a href="/cody_lamson_cv.pdf">click here to download</a>
-    </p>
+      <section class="screen-only" id="contact">
+        <h2>Contact</h2>
+        <p>I’m not looking for a job or taking on new freelance work. No recruiters, please.</p>
+        <p>If you’re building a trading bot yourself or you’re an experienced trader with a strategy that’s worth exploring, I might be interested in teaming up.</p>
+        <div class="links">
+          <a href="mailto:me@codylamson.com">me@codylamson.com</a>
+          <a href="https://t.me/tovarishfin" target="_blank" rel="noopener noreferrer" aria-label="Telegram (opens in a new tab)">Telegram <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </section>
+    </main>
   </body>
 </html>
